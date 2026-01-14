@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Juego Educativo - Investigación en Enfermería</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-pink-200 min-h-screen flex items-center justify-center relative">
+
+  <!-- Ranking fijo -->
+
+  <div id="ranking" class="fixed top-4 right-4 bg-white rounded-xl shadow-xl p-4 w-64 text-sm">
+    <h3 class="font-bold mb-2">🏆 Ranking</h3>
+    <ul id="rankingList" class="space-y-1"></ul>
+  </div>
+
+  <!-- Tarjeta principal -->
+
+  <div class="bg-white rounded-2xl shadow-2xl p-8 w-full max-w-2xl text-center">
+
+```
+<!-- Pantalla inicio -->
+<div id="startScreen">
+  <div class="text-6xl mb-4">😊</div>
+  <h1 class="text-2xl font-bold mb-4">¡Hola! Contesta a estas preguntas y aprendamos juntos</h1>
+  <input id="playerName" type="text" placeholder="Escribe tu nombre" class="border rounded-xl p-2 w-full mb-4" />
+  <button onclick="startGame()" class="bg-blue-300 hover:bg-yellow-400 hover:text-white transition rounded-full px-6 py-2">Comenzar</button>
+</div>
+
+<!-- Pantalla preguntas -->
+<div id="gameScreen" class="hidden">
+  <div id="emoji" class="text-6xl mb-2">🙂</div>
+  <div class="mb-2 font-semibold">Puntuación: <span id="score">100</span></div>
+  <h2 id="question" class="text-xl font-bold mb-4"></h2>
+  <div id="answers" class="space-y-2"></div>
+</div>
+
+<!-- Pantalla final -->
+<div id="endScreen" class="hidden">
+  <div class="text-6xl mb-4">🎉</div>
+  <h2 id="endMessage" class="text-xl font-bold mb-4"></h2>
+  <div class="flex justify-center gap-4">
+    <button onclick="restartGame()" class="bg-blue-300 hover:bg-yellow-400 hover:text-white transition rounded-full px-4 py-2">Volver a jugar</button>
+    <button onclick="goHome()" class="bg-blue-300 hover:bg-yellow-400 hover:text-white transition rounded-full px-4 py-2">Inicio</button>
+  </div>
+</div>
+```
+
+  </div>
+
+<script>
+const questions = [
+  {
+    q: "Como enfermera en atención primaria, cuando describo la presión arterial media de mis pacientes hipertensos, ¿qué medida uso?",
+    options: ["Media", "Riesgo relativo", "Odds ratio"],
+    correct: 0
+  },
+  {
+    q: "Si quiero resumir la variabilidad de las cifras de presión arterial en mi cupo, ¿qué utilizo?",
+    options: ["Desviación estándar", "Proporción", "Incidencia"],
+    correct: 0
+  },
+  {
+    q: "Cuando comparo la proporción de pacientes adherentes tras educación sanitaria, ¿qué tipo de análisis hago?",
+    options: ["Inferencia de proporciones", "Mediana", "Media"],
+    correct: 0
+  },
+  {
+    q: "Si registro sexo (hombre/mujer) en mi estudio, ¿qué tipo de variable es?",
+    options: ["Cualitativa", "Cuantitativa", "Continua"],
+    correct: 0
+  },
+  {
+    q: "Cuando analizo la edad de mis pacientes hipertensos, estoy usando una va
